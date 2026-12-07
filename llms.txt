@@ -1,0 +1,23 @@
+# ComikSama · Christian Tapia
+
+> Diseñador y desarrollador web freelance en La Serena, Chile. Hago sitios web a medida, sin WordPress ni plantillas, pensados para vender. Trabajo para todo Chile.
+
+## Servicios (por prioridad)
+- Diseño web a medida: sitios corporativos, landing pages y rediseños en código propio.
+- Programación web: HTML, CSS, JavaScript, PHP y MySQL. Cotizadores en tiempo real, tiendas con carrito propio y plataformas con panel de administración.
+- Diseño gráfico e identidad de marca: logotipos, piezas gráficas y diseño para impresión.
+
+## Sobre mí
+- Empecé en una gráfica (diseño, impresión e instalación de letreros), seguí en Arancio Publicidad y Hermes Graphics, y hoy trabajo como freelance.
+- Más de 8 años en diseño y más de 30 proyectos web.
+- Estudio Ingeniería Informática.
+
+## Enlaces
+- [Portfolio](https://comiksama.github.io/porfolio/): proyectos, CV, servicios y contacto.
+- [GitHub](https://github.com/ComikSama)
+
+## Proyectos destacados
+- [Arancio Publicidad](https://www.aranciopublicidad.cl): sitio corporativo con cotizaciones.
+- [Hermes Gestión Inmobiliaria](https://hermesgestionin.cl): parcelas, agendamiento y dashboard.
+- [Angelo's Pizza](https://angelospizza.cl): armador de pizza y pedido por WhatsApp.
+- [WSAM](https://www.wsam.cl): migración de WordPress a código propio.
