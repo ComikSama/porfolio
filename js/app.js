@@ -159,18 +159,22 @@
   // Arrastrar (solo escritorio)
   $$(".win-bar").forEach(bar => {
     const el = bar.parentElement;
-    let dx = 0, dy = 0, arrastrando = false;
+    let dx = 0, dy = 0, ancho = 0, arrastrando = false, raf = 0, px = 0, py = 0;
     bar.addEventListener("pointerdown", e => {
       if (!isDesk() || e.target.closest("button") || el.classList.contains("is-max")) return;
       arrastrando = true;
-      const r = el.getBoundingClientRect(); dx = e.clientX - r.left; dy = e.clientY - r.top;
+      const r = el.getBoundingClientRect(); dx = e.clientX - r.left; dy = e.clientY - r.top; ancho = r.width;   // lecturas una sola vez
       bar.setPointerCapture(e.pointerId); el.classList.add("dragging");
     });
     bar.addEventListener("pointermove", e => {
       if (!arrastrando) return;
-      const x = Math.min(Math.max(e.clientX - dx, -el.offsetWidth + 120), innerWidth - 120);
-      const y = Math.min(Math.max(e.clientY - dy, 50), innerHeight - 80);
-      el.style.left = x + "px"; el.style.top = y + "px";
+      px = e.clientX; py = e.clientY;
+      if (raf) return;
+      raf = requestAnimationFrame(() => {                // solo escrituras dentro del frame
+        raf = 0;
+        el.style.left = Math.min(Math.max(px - dx, -ancho + 120), innerWidth - 120) + "px";
+        el.style.top = Math.min(Math.max(py - dy, 50), innerHeight - 80) + "px";
+      });
     });
     const fin = () => { arrastrando = false; el.classList.remove("dragging"); };
     bar.addEventListener("pointerup", fin);
@@ -182,6 +186,7 @@
      PROYECTOS (web + diseño gráfico) — datos en js/proyectos.js
      ============================================================ */
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const th = src => src.replace("img/web/", "img/web/thumbs/");   // miniaturas 800px para tarjetas; el original queda para el modal
   const grid = $("#projGrid"), disGrid = $("#disGrid");
   const totalDis = DESIGN_GROUPS.reduce((n, g) => n + g.images.length, 0);
   $("#cntWeb").textContent = WEB_PROJECTS.length;
@@ -190,7 +195,7 @@
   grid.innerHTML = WEB_PROJECTS.map((p, i) => `
     <div class="col-6 col-xl-4">
       <button class="proj-card" data-proj="${i}">
-        <div class="proj-art"><img src="${esc(p.img)}" alt="Captura de ${esc(p.name)}" loading="lazy"></div>
+        <div class="proj-art"><img src="${esc(th(p.img))}" alt="Captura de ${esc(p.name)}" width="800" height="578" loading="lazy" decoding="async"></div>
         <div class="proj-info"><b>${esc(p.name)}</b><small>${p.tags.slice(0, 3).map(esc).join(" · ")}</small></div>
       </button>
     </div>`).join("");
@@ -198,7 +203,7 @@
   disGrid.innerHTML = DESIGN_GROUPS.map((g, gi) => `
     <h3 class="h6 mt-3 mb-2">${esc(g.label)} <span class="text-body-secondary fw-normal">· ${g.images.length}</span></h3>
     <div class="row g-2">${g.images.map((im, ii) => `
-      <div class="col-4 col-xl-3"><button class="thumb" data-g="${gi}" data-i="${ii}" aria-label="${esc(im.title)}"><img src="${esc(im.src)}" alt="${esc(im.title)}" loading="lazy"></button></div>`).join("")}
+      <div class="col-4 col-xl-3"><button class="thumb" data-g="${gi}" data-i="${ii}" aria-label="${esc(im.title)}"><img src="${esc(im.src)}" alt="${esc(im.title)}" width="${im.w}" height="${im.h}" loading="lazy" decoding="async"></button></div>`).join("")}
     </div>`).join("");
 
   $("#projFilters").addEventListener("click", e => {
@@ -355,9 +360,16 @@
   wire.firstElementChild.classList.add("wire");
 
   const setPos = v => { v = Math.max(0, Math.min(100, v)); rev.style.setProperty("--pos", v + "%"); rng.value = v; };
-  const desdeX = x => { const r = rev.getBoundingClientRect(); setPos((x - r.left) / r.width * 100); };
+  let revR = null, revRaf = 0, revX = 0;                 // rect en caché: se mide al entrar, no en cada movimiento
+  const medirRev = () => { revR = rev.getBoundingClientRect(); };
+  const desdeX = x => {
+    revX = x; if (revRaf) return;
+    revRaf = requestAnimationFrame(() => { revRaf = 0; if (!revR) medirRev(); setPos((revX - revR.left) / revR.width * 100); });
+  };
+  rev.addEventListener("pointerenter", medirRev);
+  addEventListener("resize", () => { revR = null; }, { passive: true });
   rev.addEventListener("pointermove", e => { if (e.pointerType === "mouse" || e.buttons) desdeX(e.clientX); });
-  rev.addEventListener("pointerdown", e => { if (e.target !== rng) desdeX(e.clientX); });
+  rev.addEventListener("pointerdown", e => { medirRev(); if (e.target !== rng) desdeX(e.clientX); });
   rng.addEventListener("input", () => setPos(+rng.value));
   // Pequeña animación de entrada
   let t0 = null;
@@ -396,7 +408,7 @@
   $("#casosGrid").innerHTML = CASOS.map((c, i) => {
     const p = WEB_PROJECTS.find(x => x.name === c.nombre) || {};
     return `<div class="col-lg-6 rv"><article class="caso tilt h-100">
-      <div class="caso-img">${p.img ? `<img src="${esc(p.img)}" alt="Captura de ${esc(p.name)}" loading="lazy">` : ""}<span class="badge text-bg-primary">${esc(c.etiqueta)}</span></div>
+      <div class="caso-img">${p.img ? `<img src="${esc(th(p.img))}" alt="Captura de ${esc(p.name)}" width="800" height="578" loading="lazy" decoding="async">` : ""}<span class="badge text-bg-primary">${esc(c.etiqueta)}</span></div>
       <div class="caso-body">
         <h3 class="h5">${esc(p.name || c.nombre)}</h3>
         <p class="mb-1"><b class="lab">Desafío</b> ${esc(c.reto)}</p>
@@ -434,35 +446,79 @@
   $("#faqAcc").innerHTML = FAQ.map((f, i) => `<div class="accordion-item"><h3 class="accordion-header"><button class="accordion-button ${i ? "collapsed" : ""}" type="button" data-bs-toggle="collapse" data-bs-target="#fq${i}" aria-expanded="${i ? "false" : "true"}">${esc(f.q)}</button></h3><div id="fq${i}" class="accordion-collapse collapse ${i ? "" : "show"}" data-bs-parent="#faqAcc"><div class="accordion-body">${esc(f.a)}</div></div></div>`).join("");
 
   // Inclinación 3D suave en tarjetas
-  if (!reduce && matchMedia("(hover: hover)").matches) {
-    $$(".tilt").forEach(el => {
+  // Solo con ratón real. El rect se mide una vez al entrar (no en cada movimiento) y la escritura va en requestAnimationFrame.
+  if (!reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const seguir = (el, aplicar) => {
+      let r = null, raf = 0, cx = 0, cy = 0;
+      el.addEventListener("pointerenter", () => { r = el.getBoundingClientRect(); });
       el.addEventListener("pointermove", e => {
-        const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-        el.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
+        cx = e.clientX; cy = e.clientY;
+        if (raf) return;
+        raf = requestAnimationFrame(() => { raf = 0; if (!r) r = el.getBoundingClientRect(); aplicar(el, r, cx, cy); });
       });
-      el.addEventListener("pointerleave", () => { el.style.transform = ""; });
-    });
+      el.addEventListener("pointerleave", () => { cancelAnimationFrame(raf); raf = 0; r = null; el.style.transform = ""; });
+    };
+    $$(".tilt").forEach(el => seguir(el, (el, r, cx, cy) => {
+      const x = (cx - r.left) / r.width - .5, y = (cy - r.top) / r.height - .5;
+      el.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
+    }));
     // Botones "magnéticos"
-    $$(".magnetic").forEach(b => {
-      b.addEventListener("pointermove", e => {
-        const r = b.getBoundingClientRect();
-        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .15}px, ${(e.clientY - r.top - r.height / 2) * .25}px)`;
-      });
-      b.addEventListener("pointerleave", () => { b.style.transform = ""; });
-    });
+    $$(".magnetic").forEach(b => seguir(b, (b, r, cx, cy) => {
+      b.style.transform = `translate(${(cx - r.left - r.width / 2) * .15}px, ${(cy - r.top - r.height / 2) * .25}px)`;
+    }));
   }
 
-  // Animaciones al hacer scroll (GSAP) + contadores
-  if (window.gsap && window.ScrollTrigger && !reduce) {
-    gsap.registerPlugin(ScrollTrigger);
-    $$(".rv").forEach((el, i) => gsap.from(el, { y: 36, opacity: 0, duration: .8, ease: "power3.out", delay: (i % 3) * .08, scrollTrigger: { trigger: el, start: "top 90%", once: true } }));
-    gsap.from(".hero .col-lg-6:first-child > *", { y: 28, opacity: 0, duration: .8, stagger: .08, ease: "power3.out", delay: .1 });
+  // Entrada del hero y contadores: van de inmediato (son lo primero que se ve; si se retrasaran, parpadearían).
+  if (window.gsap && !reduce) {
+    const movil = matchMedia("(max-width: 767px)").matches;
+    gsap.from(".hero .col-lg-6:first-child > *", { y: movil ? 16 : 28, opacity: 0, duration: .8, stagger: .08, ease: "power3.out", delay: .1 });
     $$(".stat-n").forEach(el => {
       const m = el.textContent.match(/^(\d+)(.*)$/); if (!m) return;
       const o = { v: 0 };
       gsap.to(o, { v: +m[1], duration: 1.6, ease: "power2.out", delay: .5, onUpdate: () => { el.textContent = Math.round(o.v) + m[2]; } });
     });
   }
+
+  // Animaciones al hacer scroll (GSAP).
+  // Se inician tras "load" y en un momento libre del hilo principal; gsap.matchMedia las ajusta por dispositivo.
+  const iniciarAnim = () => {
+    if (!window.gsap || !window.ScrollTrigger) return;
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+    const mm = gsap.matchMedia();
+
+    // Sin animaciones si el usuario pidió menos movimiento (no se crea nada)
+    mm.add({ ok: "(prefers-reduced-motion: no-preference)", movil: "(max-width: 767px)" }, ctx => {
+      const { ok, movil } = ctx.conditions;
+      if (!ok) return;
+
+      // Lectura de todos los rects primero, escrituras después (un solo reflow)
+      const rvs = $$(".rv");
+      const vh = innerHeight;
+      const visibles = rvs.map(el => el.getBoundingClientRect().top < vh * .9);
+      const futuros = rvs.filter((_, i) => !visibles[i]);
+
+      if (movil) {
+        // Móvil: un único ScrollTrigger por lotes, sin scrub ni pin
+        gsap.set(futuros, { y: 20, opacity: 0 });
+        ScrollTrigger.batch(futuros, {
+          start: "top 92%", once: true,
+          onEnter: lote => gsap.to(lote, { y: 0, opacity: 1, duration: .5, ease: "power2.out", stagger: .06, overwrite: true })
+        });
+      } else {
+        // Escritorio: igual que antes
+        rvs.forEach((el, i) => {
+          if (visibles[i]) return;                       // ya está en pantalla: no se reanima (evita parpadeo)
+          gsap.from(el, { y: 36, opacity: 0, duration: .8, ease: "power3.out", delay: (i % 3) * .08, scrollTrigger: { trigger: el, start: "top 90%", once: true } });
+        });
+      }
+
+    });
+
+    ScrollTrigger.refresh();                              // una sola vez, al final
+  };
+  const alCargar = () => ("requestIdleCallback" in window ? requestIdleCallback(iniciarAnim, { timeout: 1500 }) : setTimeout(iniciarAnim, 200));
+  if (document.readyState === "complete") alCargar(); else addEventListener("load", alCargar, { once: true });
 
   // Enlace directo: index.html#cv abre esa ventana (proyectos, sobre, cv, lab)
   const hash = location.hash.slice(1);

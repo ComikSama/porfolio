@@ -108,60 +108,70 @@ const DESIGN_GROUPS = [
     images: [
       {
         src: 'img/diseno/009.jpg',
+        w: 600, h: 500,
         title: 'Alquimia',
         caption:
           'Creacion e instalación de letrero volumétrico de acrílico con iluminación LED',
       },
       {
         src: 'img/diseno/015.jpg',
+        w: 600, h: 500,
         title: 'Pub El Muelle',
         caption:
           'Creación e instalación de letrero volumétrico de acrílico con iluminación LED',
       },
       {
         src: 'img/diseno/016.jpg',
+        w: 600, h: 500,
         title: 'Pub El Muelle',
         caption:
           'Creación e instalación de letrero volumétrico de acrílico con iluminación LED',
       },
       {
         src: 'img/diseno/017.jpg',
+        w: 600, h: 500,
         title: 'Minimarket Dominga',
         caption:
           'Creación e instalación de letrero volumétrico de acrílico con iluminación LED',
       },
       {
         src: 'img/diseno/018.jpg',
+        w: 600, h: 500,
         title: 'Brasas King',
         caption:
           'Creación e instalación de letrero volumétrico de acrílico con iluminación LED',
       },
       {
         src: 'img/diseno/019.jpg',
+        w: 600, h: 500,
         title: 'Johnny´s BBQ y Ahumados',
         caption:
           'Creación e instalación de letrero volumétrico de acrílico con iluminación LED',
       },
       {
         src: 'img/diseno/020.jpg',
+        w: 600, h: 500,
         title: 'Entre Tacos y Brasas',
         caption:
           'Creación e instalación de letrero volumétrico de acrílico con iluminación LED',
       },
       {
         src: 'img/diseno/026.jpg',
+        w: 600, h: 500,
         title: 'Playa Paraiso',
         caption:
           'Creación e instalación de letrero volumétrico de acrílico con iluminación LED',
       },
       {
         src: 'img/diseno/027.jpg',
+        w: 600, h: 500,
         title: 'Importadora Universo',
         caption:
           'Creación e instalación de letrero volumétrico de acrílico con iluminación LED',
       },
       {
         src: 'img/diseno/028.jpg',
+        w: 600, h: 500,
         title: 'Importadora Universo',
         caption:
           'Creación e instalación de letrero volumétrico de acrílico con iluminación LED',
@@ -173,12 +183,14 @@ const DESIGN_GROUPS = [
     images: [
       {
         src: 'img/diseno/010.jpg',
+        w: 600, h: 500,
         title: 'Vinilado flota CCU',
         caption:
           'Instalación de vinilo en camiones de distribución de bebidas CCU',
       },
       {
         src: 'img/diseno/011.jpg',
+        w: 600, h: 500,
         title: 'Vinilado flota CCU',
         caption:
           'Instalación de vinilo en camiones de distribución de bebidas CCU',
@@ -190,31 +202,37 @@ const DESIGN_GROUPS = [
     images: [
       {
         src: 'img/diseno/012.jpg',
+        w: 600, h: 500,
         title: 'Telas PVC',
         caption: 'Savoy - Instalación de telas PVC en local comercial',
       },
       {
         src: 'img/diseno/013.jpg',
+        w: 600, h: 500,
         title: 'Telas PVC',
         caption: 'Gigantografia',
       },
       {
         src: 'img/diseno/022.jpg',
+        w: 600, h: 500,
         title: 'Telas PVC',
         caption: 'Savoy - Instalación de telas PVC en local comercial',
       },
       {
         src: 'img/diseno/023.jpg',
+        w: 600, h: 500,
         title: 'Telas PVC',
         caption: 'Venta Store - Instalación de telas PVC en bastidor métalico',
       },
       {
         src: 'img/diseno/024.jpg',
+        w: 600, h: 500,
         title: 'Telas PVC',
         caption: 'Vicuña - Instalación de telas PVC en bastidor',
       },
       {
         src: 'img/diseno/021.jpg',
+        w: 600, h: 500,
         title: 'Telas PVC',
         caption: 'Savory - Impresión de telas PVC',
       },
@@ -225,21 +243,25 @@ const DESIGN_GROUPS = [
     images: [
       {
         src: 'img/diseno/005.jpg',
+        w: 283, h: 213,
         title: 'Identidad visual completa',
         caption: 'Tujina - Diseño de local y aplicaciones',
       },
       {
         src: 'img/diseno/006.jpg',
+        w: 283, h: 213,
         title: 'Identidad visual completa',
         caption: 'Tujina - Diseño de local y aplicaciones',
       },
       {
         src: 'img/diseno/007.jpg',
+        w: 283, h: 213,
         title: 'Identidad visual completa',
         caption: 'Angelo´s Pizza - Diseño de local y aplicaciones',
       },
       {
         src: 'img/diseno/008.jpg',
+        w: 283, h: 213,
         title: 'Identidad visual completa',
         caption: 'Angelo´s Pizza - Diseño de local y aplicaciones',
       },
@@ -250,21 +272,25 @@ const DESIGN_GROUPS = [
     images: [
       {
         src: 'img/diseno/001.jpg',
+        w: 283, h: 283,
         title: 'Logotipo',
         caption: 'Logotipo Angelo´s Pizza',
       },
       {
         src: 'img/diseno/002.jpg',
+        w: 283, h: 283,
         title: 'Logotipo',
         caption: 'Logotipo Ovalle-kon',
       },
       {
         src: 'img/diseno/003.jpg',
+        w: 283, h: 283,
         title: 'Logotipo',
         caption: 'Logotipo Belmario FMTV Online',
       },
       {
         src: 'img/diseno/004.jpg',
+        w: 283, h: 283,
         title: 'Logotipo',
         caption: 'Logotipo Kuromi',
       },
