@@ -299,3 +299,32 @@ a { color: var(--acc1); }
 .ofus::after { content: attr(data-s) attr(data-b); }
 .copy-mini { font-size: .68rem; line-height: 1; padding: .3rem .65rem; border-radius: 99px; border: 1px solid var(--glass-brd); background: transparent; color: var(--bs-secondary-color); transition: border-color .2s, color .2s; }
 .copy-mini:hover, .copy-mini:focus-visible { border-color: var(--acc1); color: var(--acc1); }
+
+
+/* ============================================================
+   Rendimiento: animaciones de entrada, secciones bajo el pliegue y móvil
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  html.anim .rv { opacity: 0; transform: translateY(36px); }
+  .hero .col-lg-6:first-child > * { animation: heroIn .8s cubic-bezier(.215, .61, .355, 1) both; animation-delay: calc(.1s + var(--i, 0) * .08s); }
+  .hero .col-lg-6:first-child > :nth-child(2) { --i: 1; }
+  .hero .col-lg-6:first-child > :nth-child(3) { --i: 2; }
+  .hero .col-lg-6:first-child > :nth-child(4) { --i: 3; }
+  .hero .col-lg-6:first-child > :nth-child(5) { --i: 4; }
+  .hero .col-lg-6:first-child > :nth-child(6) { --i: 5; }
+  .hero .col-lg-6:first-child > :nth-child(7) { --i: 6; }
+  .hero .col-lg-6:first-child > :nth-child(8) { --i: 7; }
+}
+@keyframes heroIn { from { opacity: 0; transform: translateY(28px); } }
+
+/* El navegador salta el render de lo que está lejos del pliegue (el hero no es .sec) */
+.sec { content-visibility: auto; contain-intrinsic-size: auto 800px; }
+
+@media (max-width: 767.98px) {
+  html.anim .rv { transform: translateY(20px); }
+  @media (prefers-reduced-motion: no-preference) { @keyframes heroIn { from { opacity: 0; transform: translateY(16px); } } }
+  *, *::before, *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  /* Los resplandores pasan de blur() a un degradado radial: se ven igual y no cuestan GPU */
+  .blob { filter: none; animation: none; -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); }
+  .brand-dot, .avail-dot, .wa-float::after, .s-art i { animation: none; }
+}

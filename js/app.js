@@ -468,57 +468,36 @@
     }));
   }
 
-  // Entrada del hero y contadores: van de inmediato (son lo primero que se ve; si se retrasaran, parpadearían).
+  /* Animaciones de entrada.
+     - Hero: CSS puro (sin JS ni lecturas de layout).
+     - Secciones (.rv): un IntersectionObserver (rootMargin 200px) crea cada tween solo cuando la sección está cerca y deja de observarla.
+     - gsap.matchMedia: con prefers-reduced-motion no se crea nada; en móvil solo opacidad/translate cortos (sin pin ni scrub). */
+  const root2 = document.documentElement;
   if (window.gsap && !reduce) {
-    const movil = matchMedia("(max-width: 767px)").matches;
-    gsap.from(".hero .col-lg-6:first-child > *", { y: movil ? 16 : 28, opacity: 0, duration: .8, stagger: .08, ease: "power3.out", delay: .1 });
-    $$(".stat-n").forEach(el => {
-      const m = el.textContent.match(/^(\d+)(.*)$/); if (!m) return;
-      const o = { v: 0 };
-      gsap.to(o, { v: +m[1], duration: 1.6, ease: "power2.out", delay: .5, onUpdate: () => { el.textContent = Math.round(o.v) + m[2]; } });
-    });
-  }
-
-  // Animaciones al hacer scroll (GSAP).
-  // Se inician tras "load" y en un momento libre del hilo principal; gsap.matchMedia las ajusta por dispositivo.
-  const iniciarAnim = () => {
-    if (!window.gsap || !window.ScrollTrigger) return;
-    gsap.registerPlugin(ScrollTrigger);
-    ScrollTrigger.config({ ignoreMobileResize: true });
     const mm = gsap.matchMedia();
-
-    // Sin animaciones si el usuario pidió menos movimiento (no se crea nada)
     mm.add({ ok: "(prefers-reduced-motion: no-preference)", movil: "(max-width: 767px)" }, ctx => {
       const { ok, movil } = ctx.conditions;
       if (!ok) return;
-
-      // Lectura de todos los rects primero, escrituras después (un solo reflow)
-      const rvs = $$(".rv");
-      const vh = innerHeight;
-      const visibles = rvs.map(el => el.getBoundingClientRect().top < vh * .9);
-      const futuros = rvs.filter((_, i) => !visibles[i]);
-
-      if (movil) {
-        // Móvil: un único ScrollTrigger por lotes, sin scrub ni pin
-        gsap.set(futuros, { y: 20, opacity: 0 });
-        ScrollTrigger.batch(futuros, {
-          start: "top 92%", once: true,
-          onEnter: lote => gsap.to(lote, { y: 0, opacity: 1, duration: .5, ease: "power2.out", stagger: .06, overwrite: true })
-        });
-      } else {
-        // Escritorio: igual que antes
-        rvs.forEach((el, i) => {
-          if (visibles[i]) return;                       // ya está en pantalla: no se reanima (evita parpadeo)
-          gsap.from(el, { y: 36, opacity: 0, duration: .8, ease: "power3.out", delay: (i % 3) * .08, scrollTrigger: { trigger: el, start: "top 90%", once: true } });
-        });
-      }
-
+      const rvs = $$(".rv"), orden = new Map(rvs.map((el, i) => [el, i]));
+      const io = new IntersectionObserver((entradas, ob) => entradas.forEach(en => {
+        if (!en.isIntersecting) return;
+        ob.unobserve(en.target);
+        gsap.to(en.target, { opacity: 1, y: 0, duration: movil ? .5 : .8, ease: "power3.out", delay: movil ? 0 : (orden.get(en.target) % 3) * .08 });
+      }), { rootMargin: "200px" });
+      rvs.forEach(el => io.observe(el));
+      return () => io.disconnect();
     });
 
-    ScrollTrigger.refresh();                              // una sola vez, al final
-  };
-  const alCargar = () => ("requestIdleCallback" in window ? requestIdleCallback(iniciarAnim, { timeout: 1500 }) : setTimeout(iniciarAnim, 200));
-  if (document.readyState === "complete") alCargar(); else addEventListener("load", alCargar, { once: true });
+    // Contadores del hero: tras "load" y en un momento libre del hilo principal
+    const contar = () => $$(".stat-n").forEach(el => {
+      const m = el.textContent.match(/^(\d+)(.*)$/); if (!m) return;
+      const o = { v: 0 };
+      el.textContent = "0" + m[2];
+      gsap.to(o, { v: +m[1], duration: 1.4, ease: "power2.out", onUpdate: () => { el.textContent = Math.round(o.v) + m[2]; } });
+    });
+    const alCargar = () => ("requestIdleCallback" in window ? requestIdleCallback(contar, { timeout: 1500 }) : setTimeout(contar, 200));
+    if (document.readyState === "complete") alCargar(); else addEventListener("load", alCargar, { once: true });
+  } else root2.classList.remove("anim");
 
   // Enlace directo: index.html#cv abre esa ventana (proyectos, sobre, cv, lab)
   const hash = location.hash.slice(1);
