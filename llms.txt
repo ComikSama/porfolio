@@ -21,3 +21,9 @@
 - [Hermes Gestión Inmobiliaria](https://hermesgestionin.cl): parcelas, agendamiento y dashboard.
 - [Angelo's Pizza](https://angelospizza.cl): armador de pizza y pedido por WhatsApp.
 - [WSAM](https://www.wsam.cl): migración de WordPress a código propio.
+
+## Contacto
+- Ubicación: La Serena, Región de Coquimbo, Chile (trabajo remoto para todo Chile; viajo a Santiago cuando se necesita).
+- WhatsApp: +56 9 2208 4711 (https://wa.me/56922084711)
+- Correo: christian.tapia.dev@gmail.com
+- LinkedIn: https://www.linkedin.com/in/christian-tapia-araya/

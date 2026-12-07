@@ -195,7 +195,7 @@
   grid.innerHTML = WEB_PROJECTS.map((p, i) => `
     <div class="col-6 col-xl-4">
       <button class="proj-card" data-proj="${i}">
-        <div class="proj-art"><img src="${esc(th(p.img))}" alt="Captura de ${esc(p.name)}" width="800" height="578" loading="lazy" decoding="async"></div>
+        <div class="proj-art"><img src="${esc(th(p.img))}" alt="Sitio web de ${esc(p.name)} – diseño y desarrollo a medida por ComikSama" width="800" height="578" loading="lazy" decoding="async"></div>
         <div class="proj-info"><b>${esc(p.name)}</b><small>${p.tags.slice(0, 3).map(esc).join(" · ")}</small></div>
       </button>
     </div>`).join("");
@@ -220,7 +220,7 @@
     const c = e.target.closest("[data-proj]"); if (!c) return;
     const p = WEB_PROJECTS[c.dataset.proj];
     $("#pmTitle").textContent = p.name;
-    $("#pmImg").src = p.img; $("#pmImg").alt = "Captura de " + p.name;
+    $("#pmImg").src = p.img; $("#pmImg").alt = "Sitio web de " + p.name + " – diseño y desarrollo a medida por ComikSama";
     $("#pmTags").innerHTML = p.tags.map(t => `<span class="badge text-bg-primary me-1">${esc(t)}</span>`).join("");
     $("#pmDesc").textContent = p.desc;
     const l = $("#pmLink"); l.hidden = !p.url || p.url === "#"; l.href = p.url;
@@ -408,7 +408,7 @@
   $("#casosGrid").innerHTML = CASOS.map((c, i) => {
     const p = WEB_PROJECTS.find(x => x.name === c.nombre) || {};
     return `<div class="col-lg-6 rv"><article class="caso tilt h-100">
-      <div class="caso-img">${p.img ? `<img src="${esc(th(p.img))}" alt="Captura de ${esc(p.name)}" width="800" height="578" loading="lazy" decoding="async">` : ""}<span class="badge text-bg-primary">${esc(c.etiqueta)}</span></div>
+      <div class="caso-img">${p.img ? `<img src="${esc(th(p.img))}" alt="Sitio web de ${esc(p.name)} – diseño y desarrollo a medida por ComikSama" width="800" height="578" loading="lazy" decoding="async">` : ""}<span class="badge text-bg-primary">${esc(c.etiqueta)}</span></div>
       <div class="caso-body">
         <h3 class="h5">${esc(p.name || c.nombre)}</h3>
         <p class="mb-1"><b class="lab">Desafío</b> ${esc(c.reto)}</p>

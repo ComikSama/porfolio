@@ -328,3 +328,9 @@ a { color: var(--acc1); }
   .blob { filter: none; animation: none; -webkit-mask-image: radial-gradient(closest-side, #000, transparent); mask-image: radial-gradient(closest-side, #000, transparent); }
   .brand-dot, .avail-dot, .wa-float::after, .s-art i { animation: none; }
 }
+
+/* Eyebrow dentro del H1 (SEO): mismo aspecto que el resto de eyebrows */
+.hero-eyebrow { display: block; margin-bottom: 1rem; line-height: 1.3; }
+.foot a { color: inherit; text-decoration: none; }
+.foot a:hover, .foot a:focus-visible { color: var(--acc3); text-decoration: underline; }
+.foot li { padding: .15rem 0; }
