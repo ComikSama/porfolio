@@ -20,7 +20,6 @@ HTML5, CSS3, JavaScript, Bootstrap 5 y GSAP. Sin build ni dependencias de servid
 - `img/web/thumbs/`: miniaturas de las tarjetas; `img/web/`: capturas para el modal.
 
 ## Contacto
-- Correo: christian.tapia.dev@gmail.com
-- WhatsApp: +56 9 2208 4711
+El correo y el teléfono se muestran solo en el sitio (dibujados con CSS, con botón copiar) para evitar el spam de bots.
 - LinkedIn: https://www.linkedin.com/in/christian-tapia-araya/
 - GitHub: https://github.com/ComikSama
