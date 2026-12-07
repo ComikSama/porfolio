@@ -1,0 +1,1003 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Christian Tapia — Frontend Developer & Diseñador Digital en La Serena, Chile. Diseño lo que otros implementan, y lo implemento yo mismo."
+    />
+    <meta
+      name="keywords"
+      content="Frontend Developer, Diseñador Web, HTML, CSS, JavaScript, React, La Serena, Chile"
+    />
+    <meta name="author" content="Christian Tapia - ComikSama" />
+    <meta
+      property="og:title"
+      content="ComikSama — Frontend Dev & Diseñador Digital"
+    />
+    <meta
+      property="og:description"
+      content="Diseño el look. Construyo el código."
+    />
+    <meta property="og:image" content="img/perfil.jpg" />
+    <meta property="og:url" content="https://comiksama.github.io/porfolio/" />
+    <title>ComikSama — Frontend Dev & Diseñador Digital</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- NAV -->
+    <header class="nav" id="nav">
+      <a href="#" class="logo">Comik<span>Sama</span></a>
+      <button class="nav-hamburger" id="hamburger" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#sobre-mi">sobre mí</a></li>
+        <li><a href="#experiencia">Experiencia</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+      <div class="nav-right">
+        <button
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Cambiar tema"
+        >
+          <svg
+            class="icon-sun"
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="12" r="5" />
+            <line x1="12" y1="1" x2="12" y2="3" />
+            <line x1="12" y1="21" x2="12" y2="23" />
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+            <line x1="1" y1="12" x2="3" y2="12" />
+            <line x1="21" y1="12" x2="23" y2="12" />
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+          </svg>
+          <svg
+            class="icon-moon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <a href="#contacto" class="nav-cta">contactar</a>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" id="inicio">
+        <div class="container">
+          <div class="avail-badge">
+            <span class="avail-dot"></span>
+            disponible para trabajar
+          </div>
+          <p class="hero-label">
+            Frontend Dev & Diseñador Digital · La Serena, Chile
+          </p>
+          <h1 class="hero-title">
+            Diseño el look.<br />
+            Construyo el <span class="accent">código.</span>
+          </h1>
+          <p class="hero-sub">
+            <strong>Christian "Comik" Tapia</strong> — el raro que hace que tu
+            producto se vea bien <em>y</em> funcione. Diseñador gráfico con 8
+            años de experiencia y desarrollador web enfocado en crear productos
+            digitales funcionales y visualmente atractivos.
+          </p>
+          <div class="hero-btns">
+            <a href="#proyectos" class="btn-primary">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+              ver proyectos
+            </a>
+            <a
+              href="CV_CHRISTIAN_TAPIA_2026.pdf"
+              class="btn-secondary"
+              target="_blank"
+              rel="noopener"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              descargar CV
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-num">8+</span>
+              <span class="stat-label">años en diseño</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <span class="stat-num">30+</span>
+              <span class="stat-label">proyectos web</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat">
+              <span class="stat-num">100%</span>
+              <span class="stat-label">código propio</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MARCAS -->
+      <section class="brands">
+        <div class="container">
+          <div class="brands-header">
+            <span class="brands-label">marcas en las que trabajé</span>
+            <span class="badge badge-design">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="10"
+                height="10"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"
+                />
+              </svg>
+              Diseño Gráfico
+            </span>
+          </div>
+          <div class="brand-list">
+            <span class="brand-pill">Nestlé</span>
+            <span class="brand-pill">CCU</span>
+            <span class="brand-pill">Pepsi</span>
+            <span class="brand-pill">Savory</span>
+            <span class="brand-pill">Purina</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROYECTOS — contenido generado por js/proyectos.js -->
+      <section class="section" id="proyectos">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Proyectos</h2>
+          </div>
+          <div class="filter-tabs" role="group" aria-label="Filtrar proyectos">
+            <button class="ftab active" data-filter="web">web</button>
+            <button class="ftab" data-filter="diseno">diseño gráfico</button>
+          </div>
+
+          <!-- WEB: renderizado por JS -->
+          <div class="proj-grid" id="proj-web"></div>
+          <div class="pager" id="pager-web">
+            <button class="pager-btn" id="pager-web-prev" disabled>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+              Atrás
+            </button>
+            <span class="pager-count" id="pager-web-count"></span>
+            <button class="pager-btn" id="pager-web-next">
+              Siguiente
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="9 6 15 12 9 18" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- DISEÑO: renderizado por JS -->
+          <div class="mosaic" id="proj-diseno" style="display: none"></div>
+          <div class="pager" id="pager-diseno" style="display: none">
+            <button class="pager-btn" id="pager-dis-prev" disabled>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="15 18 9 12 15 6" />
+              </svg>
+              Atrás
+            </button>
+            <span class="pager-count" id="pager-dis-count"></span>
+            <button class="pager-btn" id="pager-dis-next">
+              Siguiente
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <polyline points="9 6 15 12 9 18" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <!-- LIGHTBOX -->
+      <div
+        class="lightbox"
+        id="lightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Galería de imágenes"
+      >
+        <button class="lightbox-close" id="lb-close" aria-label="Cerrar">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+        <button class="lightbox-prev" id="lb-prev" aria-label="Anterior">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <div class="lightbox-inner">
+          <img class="lightbox-img" id="lb-img" src="" alt="" />
+          <div class="lightbox-caption" id="lb-caption"></div>
+          <div class="lightbox-counter" id="lb-counter"></div>
+        </div>
+        <button class="lightbox-next" id="lb-next" aria-label="Siguiente">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- STACK -->
+      <section class="section section--alt" id="stack">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Stack & Herramientas</h2>
+          </div>
+          <div class="stack-grid">
+            <div class="stack-cat">
+              <div class="cat-header">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+                <span class="cat-title">Frontend</span>
+              </div>
+              <div class="chips">
+                <span class="chip">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg"
+                  />
+                  HTML5
+                </span>
+                <span class="chip">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg"
+                  />
+                  CSS3
+                </span>
+                <span class="chip">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg"
+                  />
+                  JavaScript
+                </span>
+                <span class="chip">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg"
+                  />
+                  Bootstrap
+                </span>
+                <span class="chip chip--learning">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
+                  />
+                  React ✦
+                </span>
+              </div>
+            </div>
+            <div class="stack-cat">
+              <div class="cat-header">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
+                  <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
+                  <line x1="6" y1="6" x2="6.01" y2="6" />
+                  <line x1="6" y1="18" x2="6.01" y2="18" />
+                </svg>
+                <span class="cat-title">Backend</span>
+              </div>
+              <div class="chips">
+                <span class="chip">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg"
+                  />
+                  PHP
+                </span>
+                <span class="chip">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original-wordmark.svg"
+                  />
+                  MySQL
+                </span>
+                <span class="chip">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/openapi/openapi-original.svg"
+                  />
+                  REST APIs
+                </span>
+              </div>
+            </div>
+            <div class="stack-cat">
+              <div class="cat-header">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <circle cx="12" cy="12" r="10" />
+                  <path
+                    d="M8.56 2.75c4.37 6.03 6.02 9.42 8.03 17.72m2.54-15.38c-3.72 4.35-8.94 5.66-16.88 5.85m19.5 1.9c-3.5-.93-6.63-.82-8.94 0-2.58.92-5.01 2.86-7.44 6.32"
+                  />
+                </svg>
+                <span class="cat-title">Diseño</span>
+              </div>
+              <div class="chips">
+                <span class="chip">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/photoshop/photoshop-original.svg"
+                  />
+                  Photoshop
+                </span>
+                <span class="chip">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/illustrator/illustrator-original.svg"
+                  />
+                  Illustrator
+                </span>
+                <span class="chip">
+                  <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/4/48/Adobe_InDesign_CC_icon.svg"
+                    alt="Adobe InDesign"
+                  />
+                  InDesign
+                </span>
+                <span class="chip">
+                  <img
+                    src="https://upload.wikimedia.org/wikipedia/commons/4/40/Adobe_Premiere_Pro_CC_icon.svg"
+                    alt="Adobe Premiere Pro"
+                  />
+                  Premiere Pro
+                </span>
+              </div>
+            </div>
+            <div class="stack-cat">
+              <div class="cat-header">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"
+                  />
+                </svg>
+                <span class="cat-title">Herramientas</span>
+              </div>
+              <div class="chips">
+                <span class="chip">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
+                  />
+                  Git
+                </span>
+                <span class="chip">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg"
+                  />
+                  GitHub
+                </span>
+                <span class="chip">
+                  <img
+                    src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg"
+                  />
+                  VS Code
+                </span>
+                <!-- <span class="chip">Figma</span> -->
+              </div>
+            </div>
+          </div>
+          <p class="stack-note">
+            <span class="note-dot"></span>
+            ✦ en aprendizaje activo
+          </p>
+        </div>
+      </section>
+
+      <!-- SOBRE MÍ -->
+      <section class="section" id="sobre-mi">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Sobre Mí</h2>
+          </div>
+          <div class="about-wrap">
+            <div class="about-photo">
+              <img
+                src="img/perfil.jpg"
+                alt="Christian Tapia - ComikSama"
+                loading="lazy"
+              />
+            </div>
+            <div class="about-text">
+              <h3 class="about-name">
+                Christian <span class="accent">"Comik"</span> Tapia
+              </h3>
+              <p class="about-bio">
+                Desde siempre me llamaron Comik. Empecé en el diseño gráfico por
+                influencia de mi madre — decoradora de interiores — y con los
+                años descubrí que el código era otra forma de crear cosas
+                hermosas. Hoy combino los dos mundos: diseño lo que otros tienen
+                que implementar, y lo implemento yo mismo.
+              </p>
+              <p class="about-bio">
+                Actualmente estudiando Ingeniería en Informática, con foco en
+                llevar mis proyectos al siguiente nivel técnico y migrar de
+                lleno al desarrollo web.
+              </p>
+              <div class="about-links">
+                <a
+                  href="https://www.linkedin.com/in/christian-tapia-araya/"
+                  target="_blank"
+                  rel="noopener"
+                  class="about-link"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                    />
+                    <rect x="2" y="9" width="4" height="12" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                  LinkedIn
+                </a>
+                <a
+                  href="https://github.com/ComikSama"
+                  target="_blank"
+                  rel="noopener"
+                  class="about-link"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                    />
+                  </svg>
+                  GitHub
+                </a>
+                <a
+                  href="CV_CHRISTIAN_TAPIA_2026.pdf"
+                  target="_blank"
+                  rel="noopener"
+                  class="about-link"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  Descargar CV
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERIENCIA & ESTUDIOS -->
+      <section class="section section--alt" id="experiencia">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Experiencia & Estudios</h2>
+          </div>
+          <div class="timeline-wrap">
+            <div class="tl-group">
+              <p class="tl-group-label">Experiencia</p>
+              <div class="timeline">
+                <div class="tl-item">
+                  <div class="tl-dot"></div>
+                  <div class="tl-content">
+                    <span class="tl-period">2024 — actualidad</span>
+                    <h3 class="tl-role">
+                      Diseñador Gráfico & Desarrollador Web
+                    </h3>
+                    <p class="tl-place">Hermes Graphics · La Serena</p>
+                    <p class="tl-detail">
+                      Diseño gráfico, producción publicitaria e implementación
+                      de soluciones visuales para marcas como Nestlé, CCU,
+                      Savory, Pepsi y Purina.
+                    </p>
+                  </div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot"></div>
+                  <div class="tl-content">
+                    <span class="tl-period">2022 — 2024</span>
+                    <h3 class="tl-role">Diseñador Gráfico & Front-End Dev</h3>
+                    <p class="tl-place">Arancio Publicidad · La Serena</p>
+                    <p class="tl-detail">
+                      Diseño web y programación para empresas y pymes locales.
+                      Desarrollo de sitios a medida sin CMS.
+                    </p>
+                  </div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot"></div>
+                  <div class="tl-content">
+                    <span class="tl-period">2018 — 2022</span>
+                    <h3 class="tl-role">Diseñador & Producción Gráfica</h3>
+                    <p class="tl-place">GráficaG · La Serena</p>
+                    <p class="tl-detail">
+                      Logotipos, señalética, gigantografías, vinilado vehicular
+                      e instalación de adhesivos.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tl-group">
+              <p class="tl-group-label">estudios</p>
+              <div class="timeline">
+                <div class="tl-item">
+                  <div class="tl-dot tl-dot--study"></div>
+                  <div class="tl-content">
+                    <span class="tl-period">en curso</span>
+                    <h3 class="tl-role">Ingeniería en Informática</h3>
+                    <p class="tl-place">IACC · Santiago</p>
+                    <p class="tl-detail">
+                      Desarrollo de aplicaciones web, análisis de sistemas,
+                      bases de datos e integración de soluciones tecnológicas
+                      para entornos digitales.
+                    </p>
+                  </div>
+                </div>
+                <div class="tl-item">
+                  <div class="tl-dot tl-dot--study"></div>
+                  <div class="tl-content">
+                    <span class="tl-period">egresado</span>
+                    <h3 class="tl-role">Diseño Gráfico</h3>
+                    <p class="tl-place">INACAP · La Serena</p>
+                    <p class="tl-detail">
+                      Comunicación visual, branding, diseño editorial, identidad
+                      corporativa y desarrollo de experiencias digitales
+                      centradas en el usuario.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACTO -->
+      <section class="section" id="contacto">
+        <div class="container">
+          <div class="section-header">
+            <h2 class="section-title">Contacto</h2>
+          </div>
+          <div class="contact-wrap">
+            <form
+              class="contact-form"
+              id="contact-form"
+              action="https://formspree.io/f/mkndlvly"
+              method="POST"
+            >
+              <div class="form-group">
+                <label class="form-label" for="nombre">nombre</label>
+                <input
+                  class="form-input"
+                  type="text"
+                  id="nombre"
+                  name="nombre"
+                  placeholder="Tu nombre"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">correo</label>
+                <input
+                  class="form-input"
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="tu@correo.com"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="mensaje">mensaje</label>
+                <textarea
+                  class="form-input form-textarea"
+                  id="mensaje"
+                  name="mensaje"
+                  placeholder="Cuéntame en qué puedo ayudarte..."
+                  required
+                ></textarea>
+              </div>
+              <button type="submit" class="btn-primary form-btn">
+                enviar mensaje
+              </button>
+            </form>
+            <div class="contact-info">
+              <div class="contact-item">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+                  />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                <div>
+                  <p class="c-label">correo</p>
+                  <a href="mailto:christian.tapia.dev@gmail.com" class="c-val"
+                    >christian.tapia.dev@gmail.com</a
+                  >
+                </div>
+              </div>
+              <div class="contact-item">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.77 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 17z"
+                  />
+                </svg>
+                <div>
+                  <p class="c-label">teléfono</p>
+                  <a href="tel:+56922084711" class="c-val">+56 9 2208 4711</a>
+                </div>
+              </div>
+              <div class="contact-item">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <div>
+                  <p class="c-label">ubicación</p>
+                  <p class="c-val">La Serena, Chile</p>
+                </div>
+              </div>
+              <div class="social-row">
+                <a
+                  href="https://www.linkedin.com/in/christian-tapia-araya/"
+                  target="_blank"
+                  rel="noopener"
+                  class="soc-btn"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+                    />
+                    <rect x="2" y="9" width="4" height="12" />
+                    <circle cx="4" cy="4" r="2" />
+                  </svg>
+                  LinkedIn
+                </a>
+                <a
+                  href="https://github.com/ComikSama"
+                  target="_blank"
+                  rel="noopener"
+                  class="soc-btn"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+                    />
+                  </svg>
+                  GitHub
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p class="foot-copy">© 2026 ComikSama · La Serena, Chile</p>
+        <div class="foot-links">
+          <a
+            href="https://www.linkedin.com/in/christian-tapia-araya/"
+            target="_blank"
+            rel="noopener"
+            aria-label="LinkedIn"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"
+              />
+              <rect x="2" y="9" width="4" height="12" />
+              <circle cx="4" cy="4" r="2" />
+            </svg>
+          </a>
+          <a
+            href="https://github.com/ComikSama"
+            target="_blank"
+            rel="noopener"
+            aria-label="GitHub"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"
+              />
+            </svg>
+          </a>
+          <a href="mailto:christian.tapia.dev@gmail.com" aria-label="Email">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="17"
+              height="17"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+              />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/proyectos.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
